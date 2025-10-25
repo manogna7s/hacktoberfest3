@@ -1,84 +1,196 @@
 <!DOCTYPE html>
-<html>
+<html lang="en-US">
 <head>
-<meta lang="en-US">
 <meta charset="utf-8">
-<title>home page</title>
+<title>Address Maker</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style type="text/css">
-*{box-sizing:border-box;color:white;}
-body
-   {margin:0;padding:0;width:100%;height:1000px;overflow-x:hidden;background:url(images/page_bg2.jpg);background-size:100% 100%;}
-#main
-  {width:100%;height:100%;background-color:rgba(0,0,0,0.4);}
-#h-1
-  {text-align:center;font-size:45px;font-family:cursive;margin:0;padding:0;color:white;}
-h4
-  {color:white;text-align:center;margin:0;padding:0;}
-#side1
-  {float:left;width:480px;height:680px;margin-left:90px;margin-top:90px;}
-#h-2
-   {color:white;text-align:center;margin:0;padding-bottom:70px;}
-form
-  {color:white;font-size:23px;}
-input,textarea
-   {width:100%;height:30px;background-color:rgb(0,0,0,0.4);border:none;margin-bottom:22px;}
-{color:yellow;}
-textarea
-{height:150px;width:90%;}
-#make
-{margin:0;padding:0;margin-left:450px;}
+:root{
+  --bg1: #0f1724;
+  --bg2: #0b1220;
+  --card: rgba(255,255,255,0.06);
+  --accent: #ffd166;
+  --muted: #cbd5e1;
+  --glass: rgba(255,255,255,0.06);
+  --glass-2: rgba(255,255,255,0.04);
+}
 
+*{box-sizing:border-box;color:var(--muted);font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;}
+html,body{height:100%;margin:0;padding:0;}
+body {
+  background: linear-gradient(120deg, rgba(8,12,20,0.85), rgba(4,8,15,0.85)), url(images/page_bg2.jpg) center/cover no-repeat fixed;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+  padding:36px 28px;
+}
 
-#side2
-{float:left;width:450px;height:330px;margin-left:250px;margin-top:100px;}
-#upper
-{padding-left:73px;width:100%;height:250px;background-size:100% 100%;background-image:url(images/card.jpg);}
-button
-  {width:88px;height:38px;background-color:rgba(0,0,0,0.4);margin-left:16px;border:none;color:white;font-size:19px;font-family:Microsoft New Tai Lue;}
-#header
-  {width:310px;height:100px;float:left;}
-#header_left
-  {width:205px;height:85px;float:left;margin-top:10px;padding-top:53px;font-size:23px;font-family:cursive;color:yellow;}
-#header_right_one,#header_right_two
-  {width:100px;height:25px;float:right;color:yellow;}  
-#prefix_con,#email
-  {width:300px;height:23px;float:left;clear:left;}
-#address
-{width:295px;height:80px;float:left;clear:left;}
-  
-  
+/* page container */
+#main{
+  max-width:1100px;
+  margin:0 auto;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:14px;
+  padding:30px;
+  box-shadow: 0 12px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+  overflow:hidden;
+}
+
+/* header */
+#h-1{ text-align:center; font-size:34px; margin:0; color:var(--accent); font-weight:700; letter-spacing:0.5px;}
+h4{ text-align:center; margin:6px 0 18px; color:#9fb2c8; font-weight:400;}
+
+/* layout */
+.container{
+  display:flex;
+  gap:28px;
+  align-items:flex-start;
+  flex-wrap:wrap;
+}
+
+/* left form card */
+#side1{
+  flex:1 1 480px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:12px;
+  padding:22px;
+  box-shadow: 0 8px 24px rgba(2,6,23,0.5);
+  border:1px solid rgba(255,255,255,0.03);
+}
+
+/* right preview card */
+#side2{
+  width:420px;
+  min-height:420px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));
+  border-radius:12px;
+  padding:18px;
+  box-shadow: 0 12px 30px rgba(2,6,23,0.55);
+  border:1px solid rgba(255,255,255,0.03);
+}
+
+/* labels & form */
+#h-2{ color:var(--muted); text-align:left; margin:6px 0 14px; font-size:20px; font-weight:600;}
+form{ font-size:15px; color:var(--muted); }
+label{ display:block; margin:10px 0 6px; color:#dbeafe; font-weight:500; font-size:14px; }
+input, textarea {
+  width:100%;
+  padding:10px 12px;
+  border-radius:8px;
+  background: var(--glass);
+  border:1px solid rgba(255,255,255,0.03);
+  color:var(--muted);
+  transition: all .18s ease;
+  outline:none;
+  font-size:14px;
+}
+input:focus, textarea:focus{
+  box-shadow: 0 6px 18px rgba(13,110,253,0.12);
+  border-color: rgba(13,110,253,0.7);
+  transform: translateY(-1px);
+}
+textarea{ min-height:110px; resize:vertical; }
+
+/* Make button */
+#make{
+  display:inline-block;
+  margin-top:12px;
+  padding:10px 18px;
+  background: linear-gradient(90deg,var(--accent), #ffb03b);
+  border:none;
+  color:#081023;
+  font-weight:700;
+  border-radius:10px;
+  cursor:pointer;
+  box-shadow: 0 8px 20px rgba(255,177,59,0.18);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+#make:hover{ transform: translateY(-3px); box-shadow: 0 14px 30px rgba(255,177,59,0.22); }
+
+/* preview upper card */
+#upper{
+  border-radius:10px;
+  padding:18px;
+  background-image:url(images/card.jpg);
+  background-size:cover;
+  background-position:center;
+  min-height:220px;
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+  box-shadow: inset 0 -40px 60px rgba(0,0,0,0.35);
+  display:flex;
+  gap:12px;
+}
+#header{ display:flex; flex-direction:column; justify-content:flex-start; width:100%; }
+#header_left{ font-size:22px; font-weight:700; color:var(--accent); }
+#header_right_one, #header_right_two{ color:#fff; opacity:0.95; font-weight:600; font-size:13px; }
+
+/* info block */
+#prefix_con{ margin-top:10px; color:#eef6ff; line-height:1.45; }
+#spouse,#email,#address{ color:#e6f0ff; font-size:14px; }
+
+/* lower buttons */
+#lower{ margin-top:14px; display:flex; gap:10px; flex-wrap:wrap; }
+button{
+  border:1px solid rgba(255,255,255,0.06);
+  background:var(--glass-2);
+  color:var(--muted);
+  padding:8px 12px;
+  border-radius:8px;
+  cursor:pointer;
+  transition: all .14s ease;
+}
+button:hover{ transform: translateY(-3px); box-shadow: 0 10px 24px rgba(2,6,23,0.45); color:#fff; }
+
+/* small responsive */
+@media (max-width:900px){
+  .container{ flex-direction:column; }
+  #side2{ width:100%; }
+}
 </style>
+
 <script type="text/javascript">
    function mak()
    { 
-	   document.getElementById("header_left").innerHTML=document.getElementById("name").value;
-	   var x=document.getElementById("num1").value;
-	           document.getElementById("header_right_one").innerHTML=x;
-	   var y=document.kes.num2.value;
-	          document.getElementById("header_right_two").innerHTML=y;
-	   document.getElementById("spouse").innerHTML=document.kes.so.value;
-	   var z=document.kes.emai.value;
-	           document.getElementById("email").innerHTML=z;
-	   var z1=document.kes.addr.value;
-	           document.getElementById("address").innerHTML=z1;
-   }       
+       document.getElementById("header_left").innerHTML=document.getElementById("name").value || "Full Name";
+       var x=document.getElementById("num1").value || "";
+               document.getElementById("header_right_one").innerHTML=x;
+       var y=document.kes.num2.value || "";
+              document.getElementById("header_right_two").innerHTML=y;
+       document.getElementById("spouse").innerHTML=document.kes.so.value || "";
+       var z=document.kes.emai.value || "";
+               document.getElementById("email").innerHTML=z;
+       var z1=document.kes.addr.value || "";
+               document.getElementById("address").innerHTML=z1;
+   }
 function bold()
 {
      var x=document.getElementById("spouse");
-	 var y=document.getElementById("email");
-	 var z=document.getElementById("address");
-	 x.style.fontWeight="bold";
-	 y.style.fontWeight="bold";
-	 z.style.fontWeight="bold";
+     var y=document.getElementById("email");
+     var z=document.getElementById("address");
+     x.style.fontWeight="700";
+     y.style.fontWeight="700";
+     z.style.fontWeight="700";
 }
 function italic()
 {
      var x=document.getElementById("spouse");
-	 var y=document.getElementById("email");
-	 var z=document.getElementById("address");
-	 x.style.fontStyle="italic";
-	 y.style.fontStyle="italic";
-	 z.style.fontStyle="italic";
+     var y=document.getElementById("email");
+     var z=document.getElementById("address");
+     x.style.fontStyle="italic";
+     y.style.fontStyle="italic";
+     z.style.fontStyle="italic";
+}
+function undo(){
+  // remove bold/italic formatting (simple undo)
+  var ids = ["spouse","email","address"];
+  ids.forEach(function(id){
+    var el = document.getElementById(id);
+    if(el){
+      el.style.fontWeight = "400";
+      el.style.fontStyle = "normal";
+    }
+  });
 }
 </script>
 </head>
@@ -86,46 +198,49 @@ function italic()
 <div id="main">
 <h1 id="h-1">Address Maker</h1>
 <h4>An online creator tool</h4>
-<hr size="1">
+<hr size="1" style="border:none;border-top:1px solid rgba(255,255,255,0.04);margin:12px 0 18px;">
+<div class="container">
 <div id="side1">
 <h1 id="h-2">Type Your Information Here</h1>
-<form name="kes">
-Name:<br>
-<input type="text" id="name"><br>
-Mobile No:<br>
-<input type="number" id="num1"><br>
-Alternate No<br>
-<input type="number" name="num2"><br>
-S/O,W/O,H/O<br>
-<input type="text" name="so"><br>
-Email:<br>
-<input type="email" name="emai"><br>
-Address:<br>
-<textarea name="addr"></textarea>
+<form name="kes" onsubmit="event.preventDefault(); mak();">
+<label for="name">Name</label>
+<input type="text" id="name" placeholder="Enter full name">
+<label for="num1">Mobile No</label>
+<input type="number" id="num1" placeholder="Primary mobile number">
+<label for="alt">Alternate No</label>
+<input type="number" name="num2" placeholder="Alternate number">
+<label for="so">S/O, W/O, H/O</label>
+<input type="text" name="so" placeholder="Relation details">
+<label for="emai">Email</label>
+<input type="email" name="emai" placeholder="email@example.com">
+<label for="addr">Address</label>
+<textarea name="addr" placeholder="Full address"></textarea>
+<button id="make" type="button" onclick="mak()">Make</button>
 </form>
-<button id="make" onclick="mak()">Make</button>
 </div>
 
 <div id="side2">
     <div id="upper">
-	 <div id="header">
-	     <div id="header_left"></div>
-		 <div id="header_right_one"></div>
-		 <div id="header_right_two"></div>
-	 </div>
-	 <div id="prefix_con">
-	    <div id="spouse"></div>
-		<div id="email"></div>
-		<div id="address"></div>
-	 </div>
-	</div>
-	<div id="lower">
-	  <button onclick="window.print()">Print</button>
-	  <button onclick="bold()">Bold</button>
-	  <button onclick="italic()">Italic</button>
-	  <button onclick="undo()">Undo</button>
-	  
-	</div>
+     <div id="header">
+         <div id="header_left">Full Name</div>
+         <div style="display:flex;gap:10px;margin-top:8px;">
+           <div id="header_right_one"></div>
+           <div id="header_right_two"></div>
+         </div>
+     </div>
+     <div id="prefix_con">
+        <div id="spouse"></div>
+        <div id="email"></div>
+        <div id="address"></div>
+     </div>
+    </div>
+    <div id="lower">
+      <button onclick="window.print()">Print</button>
+      <button onclick="bold()">Bold</button>
+      <button onclick="italic()">Italic</button>
+      <button onclick="undo()">Undo</button>
+    </div>
+</div>
 </div>
 </div>
 </body>
